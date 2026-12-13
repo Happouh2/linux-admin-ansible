@@ -1,0 +1,6 @@
+# who is on the ops team, and the one admin command they may run
+ops_users:
+  - alice
+  - carlos
+ops_allowed_commands:
+  - /usr/bin/systemctl restart nginx

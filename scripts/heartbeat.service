@@ -1,0 +1,10 @@
+[Unit]
+Description=Heartbeat demo service
+
+[Service]
+ExecStart=/usr/local/bin/heartbeat.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

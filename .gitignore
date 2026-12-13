@@ -1,0 +1,7 @@
+# never commit secrets or private keys
+.env
+*.pem
+id_*
+!*.pub
+lab-keys/
+*.retry

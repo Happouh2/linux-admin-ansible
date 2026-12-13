@@ -1,0 +1,35 @@
+- name: Make the ops group
+  ansible.builtin.group:
+    name: ops
+    state: present
+
+- name: Make each person's account
+  ansible.builtin.user:
+    name: "{{ item }}"
+    groups: ops
+    append: true
+    shell: /bin/bash
+  loop: "{{ ops_users }}"
+
+- name: Put each person's public key in place
+  ansible.posix.authorized_key:
+    user: "{{ item }}"
+    key: "{{ lookup('file', item + '.pub') }}"
+  loop: "{{ ops_users }}"
+
+- name: Make the team folder
+  ansible.builtin.file:
+    path: /srv/shared
+    state: directory
+    owner: root
+    group: ops
+    mode: "2770"
+
+- name: Give the ops team its one sudo button
+  ansible.builtin.template:
+    src: ops-sudo.j2
+    dest: /etc/sudoers.d/ops-nginx
+    owner: root
+    group: root
+    mode: "0440"
+    validate: /usr/sbin/visudo -cf %s

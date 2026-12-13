@@ -1,0 +1,2 @@
+srv2 | CHANGED | rc=0 | (stdout)   Hardening index : 65 [#############       ]
+srv1 | CHANGED | rc=0 | (stdout)   Hardening index : 65 [#############       ]

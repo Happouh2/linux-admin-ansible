@@ -1,0 +1,2 @@
+# Managed by Ansible. Edits here get put back.
+%ops ALL=(root) NOPASSWD: {{ ops_allowed_commands | join(', ') }}

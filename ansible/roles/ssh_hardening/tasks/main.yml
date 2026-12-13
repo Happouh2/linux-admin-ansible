@@ -1,0 +1,53 @@
+- name: Lock down SSH logins
+  ansible.builtin.copy:
+    dest: /etc/ssh/sshd_config.d/01-hardening.conf
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      # Managed by Ansible. Edits here get put back.
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+      MaxAuthTries 3
+      X11Forwarding no
+      AllowAgentForwarding no
+      AllowTcpForwarding no
+      TCPKeepAlive no
+      LogLevel VERBOSE
+      ClientAliveInterval 300
+      ClientAliveCountMax 2
+  notify:
+    - Check ssh settings
+    - Restart ssh
+
+- name: Put up a warning sign at the door
+  ansible.builtin.copy:
+    dest: "{{ item }}"
+    owner: root
+    group: root
+    mode: "0644"
+    content: |
+      Authorized users only. All activity may be monitored and reported.
+  loop:
+    - /etc/issue
+    - /etc/issue.net
+
+- name: Install security tools
+  ansible.builtin.apt:
+    name:
+      - auditd
+      - acct
+      - apt-show-versions
+      - debsums
+      - libpam-tmpdir
+      - unattended-upgrades
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Keep auditd running
+  ansible.builtin.service:
+    name: auditd
+    state: started
+    enabled: true

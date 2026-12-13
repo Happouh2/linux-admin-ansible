@@ -1,0 +1,8 @@
+- name: Check ssh settings
+  ansible.builtin.command: sshd -t
+  changed_when: false
+
+- name: Restart ssh
+  ansible.builtin.service:
+    name: ssh
+    state: restarted

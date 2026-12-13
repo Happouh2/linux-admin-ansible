@@ -1,0 +1,7 @@
+- name: Set up every lab server the same way
+  hosts: all
+  become: true
+  roles:
+    - users
+    - ssh_hardening
+    - node_exporter
